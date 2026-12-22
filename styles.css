@@ -34,7 +34,7 @@
 
 /* .badge text is white on 5.x and dark on 4.5. Set it on every badge the plugin uses. */
 .local-atrisk .badge {
-    color: #1d2125;
+    color: var(--bs-body-color, #1d2125);
 }
 
 .local-atrisk table td,
@@ -50,19 +50,19 @@
 }
 
 .local-atrisk .local-atrisk-reason.is-inactive {
-    background: #fff3cd;
+    background: var(--bs-warning-bg-subtle, #fff3cd);
 }
 
 .local-atrisk .local-atrisk-reason.is-missed {
-    background: #f8d7da;
+    background: var(--bs-danger-bg-subtle, #f8d7da);
 }
 
 .local-atrisk .local-atrisk-reason.is-grade {
-    background: #e2e3f3;
+    background: var(--bs-secondary-bg, #e2e3f3);
 }
 
 .local-atrisk .local-atrisk-count {
-    background: #eef0f2;
+    background: var(--bs-tertiary-bg, #eef0f2);
 }
 
 .local-atrisk .local-atrisk-note {
