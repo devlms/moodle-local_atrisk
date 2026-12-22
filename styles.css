@@ -76,6 +76,59 @@
 
 .local-atrisk-freshness {
     display: block;
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
     font-size: .875rem;
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .local-atrisk-table,
+    .local-atrisk-table tbody,
+    .local-atrisk-table tr,
+    .local-atrisk-table tbody th,
+    .local-atrisk-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-atrisk-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .local-atrisk-table tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .local-atrisk-table tbody th,
+    .local-atrisk-table tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .local-atrisk-table tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .local-atrisk-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+
+    .local-atrisk-table tbody td:empty {
+        display: none;
+    }
 }

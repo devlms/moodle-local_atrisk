@@ -40,31 +40,31 @@
     {{^empty}}
     <p class="local-atrisk-summary">{{#str}}listedin, local_atrisk, {"count": {{count}}, "category": {{#quote}}{{category}}{{/quote}} }{{/str}}
         {{#freshness}}<span class="local-atrisk-freshness">{{freshness}}</span>{{/freshness}}</p>
-    <table class="table generaltable local-atrisk-table" id="local-atrisk-table">
-        <thead>
-            <tr>
-                <th scope="col">{{#str}}student, local_atrisk{{/str}}</th>
-                <th scope="col">{{#str}}course{{/str}}</th>
-                <th scope="col">{{#str}}why, local_atrisk{{/str}}</th>
-                <th scope="col">{{#str}}lastcontact, local_atrisk{{/str}}</th>
-                <th scope="col"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
+    <table role="table" class="table generaltable local-atrisk-table" id="local-atrisk-table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader">{{#str}}student, local_atrisk{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}course{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}why, local_atrisk{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}lastcontact, local_atrisk{{/str}}</th>
+                <th scope="col" role="columnheader"><span class="visually-hidden">{{#str}}actions{{/str}}</span></th>
             </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
             {{#rows}}
-            <tr>
-                <td><a href="{{profileurl}}">{{name}}</a></td>
-                <td><a href="{{courseurl}}">{{course}}</a></td>
-                <td>{{#reasons}}<span class="badge local-atrisk-reason is-{{kind}}">{{label}}</span> {{/reasons}}</td>
-                <td>
+            <tr role="row">
+                <td role="cell"><a href="{{profileurl}}">{{name}}</a></td>
+                <td role="cell" data-label="{{#str}}course{{/str}}"><a href="{{courseurl}}">{{course}}</a></td>
+                <td role="cell" data-label="{{#str}}why, local_atrisk{{/str}}"><span>{{#reasons}}<span class="badge local-atrisk-reason is-{{kind}}">{{label}}</span> {{/reasons}}</span></td>
+                <td role="cell" data-label="{{#str}}lastcontact, local_atrisk{{/str}}"><div>
                     {{#contacted}}
                     <div class="fw-bold">{{by}}</div>
                     <div class="text-muted small">{{when}}</div>
                     <div class="local-atrisk-note">{{note}}</div>
                     {{/contacted}}
                     {{^contacted}}<span class="text-muted">{{#str}}notcontacted, local_atrisk{{/str}}</span>{{/contacted}}
-                </td>
-                <td><a class="btn btn-secondary btn-sm" href="{{contacturl}}">{{#str}}recordcontact, local_atrisk{{/str}}<span class="visually-hidden"> {{name}}</span></a></td>
+                </div></td>
+                <td role="cell"><a class="btn btn-secondary btn-sm" href="{{contacturl}}">{{#str}}recordcontact, local_atrisk{{/str}}<span class="visually-hidden"> {{name}}</span></a></td>
             </tr>
             {{/rows}}
         </tbody>
